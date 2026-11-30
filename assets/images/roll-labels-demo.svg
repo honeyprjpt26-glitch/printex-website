@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#eef2f6"/>
+      <stop offset="100%" stop-color="#dbe3ec"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6c3a5"/>
+      <stop offset="100%" stop-color="#a68b67"/>
+    </linearGradient>
+    <linearGradient id="roll1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+    <linearGradient id="roll2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="0" y="575" width="1200" height="225" fill="#ffffff"/>
+  <line x1="0" y1="575" x2="1200" y2="575" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- 1. Left Label Roll + Unrolled Strip -->
+  <g filter="url(#sh)">
+    <!-- Unrolled Backing Liner -->
+    <path d="M295 450 L540 535 L540 585 L295 510 Z" fill="#fef9c3" stroke="#fde047" stroke-width="1.5"/>
+    <!-- Roll Cylinder -->
+    <ellipse cx="260" cy="370" rx="110" ry="125" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <ellipse cx="260" cy="370" rx="46" ry="52" fill="url(#coreGrad)"/>
+    <ellipse cx="260" cy="370" rx="34" ry="38" fill="#e2e8f0"/>
+    <!-- Printed Stickers on Unrolled Strip -->
+    <g transform="translate(365,455) rotate(17)">
+      <rect x="0" y="0" width="95" height="62" rx="10" fill="url(#roll1)"/>
+      <text x="47" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#ffffff">PURE HONEY</text>
+      <text x="47" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e0e7ff">Waterproof Vinyl</text>
+    </g>
+    <g transform="translate(475,490) rotate(17)">
+      <rect x="0" y="0" width="95" height="62" rx="10" fill="url(#roll1)"/>
+      <text x="47" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#ffffff">PURE HONEY</text>
+      <text x="47" y="45" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#e0e7ff">100% Natural</text>
+    </g>
+  </g>
+
+  <!-- 2. Center-Right Upright Label Roll -->
+  <g filter="url(#sh)">
+    <rect x="595" y="215" width="235" height="310" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <ellipse cx="712" cy="215" rx="117" ry="32" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <ellipse cx="712" cy="215" rx="45" ry="12" fill="url(#coreGrad)"/>
+    <!-- Wrap Label Preview -->
+    <rect x="595" y="275" width="235" height="190" fill="url(#roll2)"/>
+    <text x="712" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff">ORGANIC</text>
+    <text x="712" y="376" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#d1fae5">PRODUCT LABELS</text>
+    <rect x="647" y="398" width="130" height="26" rx="13" fill="#064e3b"/>
+    <text x="712" y="415" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#ffffff">GLOSS &amp; MATTE</text>
+  </g>
+
+  <!-- 3. Die-Cut & 3D Dome Stickers (Right) -->
+  <g filter="url(#sh)">
+    <!-- Gold Foil Round Sticker -->
+    <circle cx="965" cy="315" r="76" fill="#1e293b" stroke="#f59e0b" stroke-width="5"/>
+    <text x="965" y="308" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#fde047">PREMIUM</text>
+    <text x="965" y="332" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff">3D DOME</text>
+
+    <!-- Die-Cut Shield / Badge Sticker -->
+    <rect x="885" y="435" width="185" height="105" rx="22" fill="#ec4899" stroke="#ffffff" stroke-width="5"/>
+    <text x="977" y="482" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#ffffff">DIE-CUT</text>
+    <text x="977" y="508" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#fce7f3">Custom Shape Stickers</text>
+  </g>
+
+  <!-- Bottom Pill -->
+  <g filter="url(#sh)">
+    <rect x="255" y="695" width="690" height="46" rx="23" fill="#0f172a"/>
+    <circle cx="288" cy="718" r="6" fill="#38bdf8"/>
+    <text x="306" y="723" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Customised Stickers, Waterproof Vinyl &amp; Die-Cut Labels</text>
+  </g>
+</svg>
+

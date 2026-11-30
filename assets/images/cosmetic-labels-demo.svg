@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <!-- Studio background -->
+    <radialGradient id="bgGrad" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#fdfaf5"/>
+      <stop offset="55%" stop-color="#f1e8dc"/>
+      <stop offset="100%" stop-color="#ddd0bd"/>
+    </radialGradient>
+    <radialGradient id="topGlow" cx="52%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pedestal & Riser -->
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f1ea"/>
+      <stop offset="45%" stop-color="#e7ddd0"/>
+      <stop offset="100%" stop-color="#d6c8b6"/>
+    </linearGradient>
+    <linearGradient id="riserGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf9f4"/>
+      <stop offset="100%" stop-color="#e3d7c7"/>
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="riserShadow" x="-10%" y="-20%" width="120%" height="200%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#4e3b28" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- 1. Pump Bottle Gradients -->
+    <linearGradient id="pumpBodyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4f6957"/>
+      <stop offset="22%" stop-color="#83a18b"/>
+      <stop offset="38%" stop-color="#a3bda9"/>
+      <stop offset="68%" stop-color="#6b8873"/>
+      <stop offset="100%" stop-color="#3d5444"/>
+    </linearGradient>
+    <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9e7b37"/>
+      <stop offset="35%" stop-color="#f3db98"/>
+      <stop offset="65%" stop-color="#c9a255"/>
+      <stop offset="100%" stop-color="#856426"/>
+    </linearGradient>
+    <linearGradient id="darkCollar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#222426"/>
+      <stop offset="35%" stop-color="#52565b"/>
+      <stop offset="85%" stop-color="#18191b"/>
+    </linearGradient>
+    <linearGradient id="creamLabel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8dfd2"/>
+      <stop offset="28%" stop-color="#fffdf9"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#f3ece0"/>
+      <stop offset="100%" stop-color="#dad0c0"/>
+    </linearGradient>
+
+    <!-- 2. Squeeze Tube Gradients -->
+    <linearGradient id="tubeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d5ccbe"/>
+      <stop offset="28%" stop-color="#f7f2ea"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="76%" stop-color="#ebe2d3"/>
+      <stop offset="100%" stop-color="#c7b9a5"/>
+    </linearGradient>
+    <linearGradient id="tubeCapGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#27362c"/>
+      <stop offset="35%" stop-color="#4e6656"/>
+      <stop offset="88%" stop-color="#1e2922"/>
+    </linearGradient>
+    <linearGradient id="sageLabel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3ece5"/>
+      <stop offset="42%" stop-color="#f7fbf8"/>
+      <stop offset="100%" stop-color="#dce7df"/>
+    </linearGradient>
+
+    <!-- 3. Dropper Bottle Gradients -->
+    <linearGradient id="amberGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a230a"/>
+      <stop offset="25%" stop-color="#914b1a"/>
+      <stop offset="40%" stop-color="#ba682a"/>
+      <stop offset="72%" stop-color="#73370f"/>
+      <stop offset="100%" stop-color="#381805"/>
+    </linearGradient>
+
+    <!-- 4. Cream Jar Gradients -->
+    <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d6cfc5"/>
+      <stop offset="28%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f9f6f1"/>
+      <stop offset="82%" stop-color="#e4ddd2"/>
+      <stop offset="100%" stop-color="#c7beb1"/>
+    </linearGradient>
+    <linearGradient id="jarDarkLabel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#24332a"/>
+      <stop offset="55%" stop-color="#3c5445"/>
+      <stop offset="100%" stop-color="#1b261f"/>
+    </linearGradient>
+
+    <clipPath id="pumpClip">
+      <rect x="267" y="250" width="160" height="364" rx="40"/>
+    </clipPath>
+    <clipPath id="dropperClip">
+      <rect x="658" y="387" width="104" height="227" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+  <rect width="1200" height="800" fill="url(#topGlow)"/>
+
+  <!-- Subtle Botanical Leaves -->
+  <g opacity="0.11" fill="#3a5a40">
+    <path d="M1180 20 C1040 55, 955 150, 910 290 C1030 255, 1130 160, 1180 20 Z"/>
+    <path d="M1145 105 C1035 160, 965 255, 945 390 C1050 350, 1125 255, 1145 105 Z"/>
+    <path d="M40 70 C140 120, 195 215, 205 335 C115 290, 55 190, 40 70 Z"/>
+  </g>
+
+  <!-- Studio Table -->
+  <rect x="0" y="565" width="1200" height="235" fill="url(#tableGrad)"/>
+  <line x1="0" y1="566" x2="1200" y2="566" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
+
+  <!-- Display Riser -->
+  <rect x="165" y="612" width="870" height="44" rx="14" fill="url(#riserGrad)" filter="url(#riserShadow)"/>
+
+  <!-- Contact Shadows -->
+  <ellipse cx="347" cy="614" rx="88" ry="11" fill="#3c2a18" opacity="0.32" filter="url(#softShadow)"/>
+  <ellipse cx="542" cy="614" rx="58" ry="10" fill="#3c2a18" opacity="0.28" filter="url(#softShadow)"/>
+  <ellipse cx="710" cy="614" rx="58" ry="10" fill="#3c2a18" opacity="0.30" filter="url(#softShadow)"/>
+  <ellipse cx="888" cy="614" rx="86" ry="11" fill="#3c2a18" opacity="0.32" filter="url(#softShadow)"/>
+
+  <!-- 1. TALL PUMP LOTION BOTTLE -->
+  <g>
+    <!-- Nozzle, stem, collar -->
+    <path d="M315 184 L405 184 Q414 184 414 194 L414 202 Q414 207 405 207 L315 207 Q308 207 308 196 Q308 184 315 184 Z" fill="#232528"/>
+    <rect x="335" y="206" width="24" height="22" fill="url(#goldMetal)"/>
+    <rect x="321" y="226" width="52" height="28" rx="5" fill="url(#darkCollar)"/>
+    <!-- Bottle Body -->
+    <rect x="267" y="250" width="160" height="364" rx="40" fill="url(#pumpBodyGrad)"/>
+    <!-- Gloss highlight -->
+    <rect x="288" y="264" width="18" height="334" rx="9" fill="#ffffff" opacity="0.26"/>
+    <!-- Wrap Label -->
+    <g clip-path="url(#pumpClip)">
+      <rect x="267" y="336" width="160" height="230" fill="url(#creamLabel)"/>
+      <line x1="267" y1="337" x2="427" y2="337" stroke="#c9a769" stroke-width="2.5"/>
+      <line x1="267" y1="565" x2="427" y2="565" stroke="#c9a769" stroke-width="2.5"/>
+    </g>
+    <!-- Label Text -->
+    <text x="347" y="366" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" letter-spacing="2.8" fill="#8c6d36">PURE BOTANICS</text>
+    <text x="347" y="418" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#213027">Botanical</text>
+    <text x="347" y="443" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#213027">Body Lotion</text>
+    <text x="347" y="466" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#5b685f">Aloe Vera &amp; Shea Butter</text>
+    <rect x="292" y="492" width="110" height="22" rx="11" fill="#2c4034"/>
+    <text x="347" y="506.5" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="700" letter-spacing="1" fill="#f7efe2">WATERPROOF VINYL</text>
+    <text x="347" y="544" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#5b685f">250 ml / 8.4 fl oz</text>
+  </g>
+
+  <!-- 2. FACE WASH SQUEEZE TUBE -->
+  <g>
+    <!-- Tube Tapered Body -->
+    <polygon points="480,305 604,305 585,562 499,562" fill="url(#tubeGrad)"/>
+    <!-- Crimp -->
+    <rect x="480" y="305" width="124" height="16" fill="#ebe3d5" stroke="#cfc4b2" stroke-width="1"/>
+    <!-- Tube Label -->
+    <rect x="492" y="348" width="100" height="176" rx="6" fill="url(#sageLabel)" stroke="#8ea995" stroke-width="1.5"/>
+    <text x="542" y="370" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2" fill="#8c6d36">HERBAL CARE</text>
+    <text x="542" y="408" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#213027">Gentle</text>
+    <text x="542" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#213027">Face Wash</text>
+    <text x="542" y="448" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#5b685f">Green Tea Extract</text>
+    <rect x="502" y="468" width="80" height="19" rx="9.5" fill="#2c4034"/>
+    <text x="542" y="480.5" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f7efe2">MATTE BOPP</text>
+    <text x="542" y="510" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="600" fill="#5b685f">100 g</text>
+    <!-- Flip Cap -->
+    <rect x="501" y="560" width="82" height="54" rx="7" fill="url(#tubeCapGrad)"/>
+  </g>
+
+  <!-- 3. AMBER SERUM DROPPER BOTTLE -->
+  <g>
+    <!-- Rubber Bulb -->
+    <path d="M690 334 Q690 315 710 315 Q730 315 730 334 L730 366 L690 366 Z" fill="#26282a"/>
+    <!-- Gold Collar -->
+    <rect x="684" y="364" width="52" height="25" rx="4" fill="url(#goldMetal)"/>
+    <!-- Amber Glass Body -->
+    <rect x="658" y="387" width="104" height="227" rx="24" fill="url(#amberGlass)"/>
+    <rect x="672" y="400" width="12" height="198" rx="6" fill="#ffd9a8" opacity="0.22"/>
+    <!-- Label -->
+    <g clip-path="url(#dropperClip)">
+      <rect x="658" y="438" width="104" height="132" fill="url(#creamLabel)"/>
+      <line x1="658" y1="439" x2="762" y2="439" stroke="#c9a769" stroke-width="2"/>
+      <line x1="658" y1="569" x2="762" y2="569" stroke="#c9a769" stroke-width="2"/>
+    </g>
+    <text x="710" y="460" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2" fill="#8c6d36">AURA SKIN</text>
+    <text x="710" y="489" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#213027">Vitamin C</text>
+    <text x="710" y="507" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#213027">Glow Serum</text>
+    <rect x="668" y="522" width="84" height="18" rx="9" fill="#2c4034"/>
+    <text x="710" y="534" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.7" fill="#f7efe2">GOLD FOIL LABEL</text>
+    <text x="710" y="558" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" font-weight="600" fill="#5b685f">30 ml</text>
+  </g>
+
+  <!-- 4. LUXURY CREAM JAR -->
+  <g>
+    <!-- Gold Lid -->
+    <rect x="812" y="466" width="152" height="36" rx="9" fill="url(#goldMetal)"/>
+    <!-- Frosted Jar Body -->
+    <rect x="808" y="500" width="160" height="114" rx="18" fill="url(#jarGlass)"/>
+    <rect x="822" y="508" width="16" height="96" rx="8" fill="#ffffff" opacity="0.55"/>
+    <!-- Dark Luxury Front Label -->
+    <rect x="820" y="518" width="136" height="78" rx="7" fill="url(#jarDarkLabel)" stroke="#d5b472" stroke-width="1.6"/>
+    <text x="888" y="537" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.2" fill="#e7c784">LUXE ELIXIR</text>
+    <text x="888" y="561" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#ffffff">Night Repair Cream</text>
+    <text x="888" y="582" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="#cbd5e1">Die-Cut Glossy Label • 50 g</text>
+  </g>
+
+  <!-- Bottom Showcase Pill -->
+  <g filter="url(#riserShadow)">
+    <rect x="275" y="718" width="650" height="44" rx="22" fill="#ffffff" fill-opacity="0.92" stroke="#c9b496" stroke-width="1"/>
+    <circle cx="303" cy="740" r="6" fill="#4f46e5"/>
+    <text x="320" y="745" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Custom Cosmetic &amp; Product Labels</text>
+    <text x="568" y="745" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#64748b">• Waterproof Vinyl • Matte BOPP • Gold Foil • Die-Cut</text>
+  </g>
+</svg>
+
