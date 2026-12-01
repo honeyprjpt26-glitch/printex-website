@@ -87,7 +87,7 @@ document.querySelectorAll('[data-service]').forEach((link) => {
   });
 });
 
-// Send quote inquiry to both Email (Web3Forms) and Text Message (SMS)
+// Send quote inquiry directly in the background to Email (Web3Forms) with zero popups
 const quoteForm = document.getElementById('quote-form');
 const formStatus = document.getElementById('form-status');
 const WEB3FORMS_ACCESS_KEY = 'a8ec92fc-58da-46d8-8644-a21d583ed056';
@@ -106,12 +106,6 @@ quoteForm.addEventListener('submit', async (e) => {
     submitBtn.textContent = 'Sending...';
   }
 
-  // Open Text Message (SMS) with pre-filled inquiry details
-  const smsMessage = `Hi ${brand}, I want a printing quote:\nName: ${name}\nPhone: ${phone}\nPrinting Type: ${service}\nDetails: ${details}`;
-  const smsUrl = `sms:+917698743967?body=${encodeURIComponent(smsMessage)}`;
-  window.location.href = smsUrl;
-
-  // Also send inquiry to printexahmedabad@gmail.com via Web3Forms
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -128,21 +122,21 @@ quoteForm.addEventListener('submit', async (e) => {
     });
     const data = await res.json();
     if (data.success) {
-      formStatus.textContent = 'Inquiry sent to our email and opened in Text Message!';
+      formStatus.textContent = 'Thank you! Your inquiry has been sent. We will reply shortly.';
       formStatus.className = 'text-sm text-emerald-600 font-medium text-center';
+      quoteForm.reset();
     } else {
-      formStatus.textContent = 'Opened in Text Message! (Email delivery failed — please send the SMS.)';
+      formStatus.textContent = 'Could not send inquiry. Please contact us via WhatsApp, SMS, or Email.';
       formStatus.className = 'text-sm text-amber-600 font-medium text-center';
     }
   } catch {
-    formStatus.textContent = 'Opened in Text Message! (Could not reach email service.)';
+    formStatus.textContent = 'Network error. Please contact us via WhatsApp, SMS, or Email.';
     formStatus.className = 'text-sm text-amber-600 font-medium text-center';
   } finally {
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Inquiry';
     }
-    quoteForm.reset();
   }
 });
 
