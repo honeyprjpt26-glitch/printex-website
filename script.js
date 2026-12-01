@@ -87,7 +87,7 @@ document.querySelectorAll('[data-service]').forEach((link) => {
   });
 });
 
-// Send quote inquiry to both Email (Web3Forms) and WhatsApp
+// Send quote inquiry to both Email (Web3Forms) and Text Message (SMS)
 const quoteForm = document.getElementById('quote-form');
 const formStatus = document.getElementById('form-status');
 const WEB3FORMS_ACCESS_KEY = 'a8ec92fc-58da-46d8-8644-a21d583ed056';
@@ -106,10 +106,10 @@ quoteForm.addEventListener('submit', async (e) => {
     submitBtn.textContent = 'Sending...';
   }
 
-  // Open WhatsApp with pre-filled inquiry details
-  const waMessage = `Hi ${brand}, I want a printing quote:\nName: ${name}\nPhone: ${phone}\nPrinting Type: ${service}\nDetails: ${details}`;
-  const waUrl = `https://wa.me/917698743967?text=${encodeURIComponent(waMessage)}`;
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  // Open Text Message (SMS) with pre-filled inquiry details
+  const smsMessage = `Hi ${brand}, I want a printing quote:\nName: ${name}\nPhone: ${phone}\nPrinting Type: ${service}\nDetails: ${details}`;
+  const smsUrl = `sms:+917698743967?body=${encodeURIComponent(smsMessage)}`;
+  window.location.href = smsUrl;
 
   // Also send inquiry to printexahmedabad@gmail.com via Web3Forms
   try {
@@ -128,14 +128,14 @@ quoteForm.addEventListener('submit', async (e) => {
     });
     const data = await res.json();
     if (data.success) {
-      formStatus.textContent = 'Inquiry sent to our email and opened on WhatsApp!';
+      formStatus.textContent = 'Inquiry sent to our email and opened in Text Message!';
       formStatus.className = 'text-sm text-emerald-600 font-medium text-center';
     } else {
-      formStatus.textContent = 'Opened on WhatsApp! (Email delivery failed — please send on WhatsApp.)';
+      formStatus.textContent = 'Opened in Text Message! (Email delivery failed — please send the SMS.)';
       formStatus.className = 'text-sm text-amber-600 font-medium text-center';
     }
   } catch {
-    formStatus.textContent = 'Opened on WhatsApp! (Could not reach email service.)';
+    formStatus.textContent = 'Opened in Text Message! (Could not reach email service.)';
     formStatus.className = 'text-sm text-amber-600 font-medium text-center';
   } finally {
     if (submitBtn) {
