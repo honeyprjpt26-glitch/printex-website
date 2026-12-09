@@ -23,6 +23,167 @@
     .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .orbit-cw {
+      animation: spinSlow 26s linear infinite;
+      will-change: transform;
+    }
+
+    .orbit-ccw {
+      animation: spinReverse 26s linear infinite;
+      will-change: transform;
+    }
+
+    .orbit-ring-inner {
+      animation: spinReverse 18s linear infinite;
+      will-change: transform;
+    }
+
+    .orbit-stage:hover .orbit-cw,
+    .orbit-stage:hover .orbit-ccw,
+    .orbit-stage:hover .orbit-ring-inner {
+      animation-play-state: paused;
+    }
+
+    .float-hub {
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-cw, .orbit-ccw, .orbit-ring-inner, .float-hub {
+        animation: none !important;
+      }
+    }
+
+    /* Printing-inspired warm ivory cardstock texture + delicate geometric print motif */
+    .cmyk-studio-bg {
+      background-color: #fcfaf5;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(6, 182, 212, 0.08), transparent 36%),
+        radial-gradient(circle at 92% 18%, rgba(236, 72, 153, 0.07), transparent 34%),
+        radial-gradient(circle at 84% 86%, rgba(250, 204, 21, 0.09), transparent 36%),
+        radial-gradient(circle at 16% 84%, rgba(99, 102, 241, 0.08), transparent 38%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cpath d='M40 8 L46 34 L72 40 L46 46 L40 72 L34 46 L8 40 L34 34 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 80px 80px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode {
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode header {
+      background-color: rgba(15, 23, 42, 0.92);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode header nav a,
+    body.dark-mode #menu-btn {
+      color: #cbd5e1;
+    }
+
+    body.dark-mode .cmyk-studio-bg {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(6, 182, 212, 0.14), transparent 38%),
+        radial-gradient(circle at 92% 18%, rgba(236, 72, 153, 0.12), transparent 36%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2364748b' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Cpath d='M40 8 L46 34 L72 40 L46 46 L40 72 L34 46 L8 40 L34 34 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 80px 80px;
+    }
+
+    body.dark-mode #what-we-do h2,
+    body.dark-mode #gallery h2,
+    body.dark-mode #what-we-do h3 {
+      color: #f8fafc;
+    }
+
+    body.dark-mode #what-we-do p {
+      color: #cbd5e1;
+    }
+
+    body.dark-mode #what-we-do .group {
+      background-color: #111827;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Interactive Print Sample Book */
+    .book-shell {
+      box-shadow:
+        0 25px 60px -15px rgba(15, 23, 42, 0.25),
+        -6px 6px 0 0 #e2e8f0,
+        -11px 11px 0 0 #cbd5e1,
+        6px 6px 0 0 #e2e8f0,
+        11px 11px 0 0 #cbd5e1;
+    }
+
+    .book-spine {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.14) 50%, rgba(15, 23, 42, 0) 100%);
+    }
+
+    @keyframes bookPageTurn {
+      0% { opacity: 0.35; transform: translateY(-28px) scaleY(0.95); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    .page-turn-anim {
+      transform-origin: top center;
+      animation: bookPageTurn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes carriageGlide {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(calc(100vw - 100%)); }
+    }
+
+    @keyframes headSweep {
+      0% { left: 4%; }
+      50% { left: 78%; }
+      100% { left: 4%; }
+    }
+
+    .press-carriage {
+      animation: headSweep 3.8s ease-in-out infinite;
+      will-change: left;
+    }
+
+    body.dark-mode .book-shell {
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.65),
+        -6px 6px 0 0 #1e293b,
+        -11px 11px 0 0 #0f172a,
+        6px 6px 0 0 #1e293b,
+        11px 11px 0 0 #0f172a;
+    }
+
+    body.dark-mode #book-right-page {
+      background-color: #111827;
+      color: #f1f5f9;
+    }
+
+    body.dark-mode #book-right-page h3 {
+      color: #ffffff;
+    }
+
+    body.dark-mode #book-right-page .spec-box {
+      background-color: #1e293b;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
   </style>
 </head>
 
@@ -135,40 +296,112 @@
         </div>
       </div>
 
-      <!-- Visual Showcase — Multi-Product Photo Grid -->
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl p-3 bg-white/10 border border-white/15 backdrop-blur-md shadow-2xl">
-          <div class="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden">
-            <img src="assets/images/packaging-box-sample.jpeg" alt="Custom Packaging Boxes"
-              class="w-full h-36 sm:h-40 object-cover" />
-            <img src="assets/images/bo-printexx.png" alt="Agarbatti Box Printing"
-              class="w-full h-36 sm:h-40 object-contain bg-white p-1" />
-            <img src="assets/images/custom-stickers-labels.jpg" alt="Custom Stickers & Labels"
-              class="w-full h-36 sm:h-40 object-cover" />
-            <img src="assets/images/office-stationery.jpg" alt="Office Stationery Printing"
-              class="w-full h-36 sm:h-40 object-cover" />
-          </div>
+      <!-- Visual Showcase — Interactive CMYK Orbital Showcase -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="orbit-stage relative w-[330px] h-[330px] sm:w-[410px] sm:h-[410px] flex items-center justify-center select-none">
+
+          <!-- Ambient CMYK Glow Aura -->
           <div
-            class="mt-3 p-4 rounded-2xl bg-slate-900/90 border border-white/10 flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Featured Work</p>
-              <p class="text-sm font-bold text-white mt-0.5">Packaging, Stickers, Stationery &amp; More</p>
-            </div>
-            <a href="#gallery"
-              class="shrink-0 px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold hover:bg-indigo-50 transition">
-              See More
-            </a>
+            class="absolute inset-4 rounded-full bg-[conic-gradient(from_0deg,rgba(6,182,212,0.28),rgba(236,72,153,0.28),rgba(250,204,21,0.22),rgba(99,102,241,0.32),rgba(6,182,212,0.28))] blur-2xl opacity-80">
           </div>
+
+          <!-- Outer Rotating CMYK Precision Ring -->
+          <div
+            class="orbit-cw absolute inset-0 rounded-full p-[2px] bg-[conic-gradient(from_0deg,#06b6d4,#ec4899,#facc15,#6366f1,#06b6d4)] shadow-[0_0_50px_rgba(99,102,241,0.25)]">
+            <div class="w-full h-full rounded-full bg-slate-950/95"></div>
+          </div>
+
+          <!-- Inner Counter-Rotating Dashed Track -->
+          <div
+            class="orbit-ring-inner absolute inset-8 sm:inset-10 rounded-full border border-dashed border-white/20">
+            <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></span>
+            <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-pink-500 shadow-[0_0_12px_#ec4899]"></span>
+            <span class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_#facc15]"></span>
+            <span class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-indigo-400 shadow-[0_0_12px_#818cf8]"></span>
+          </div>
+
+          <!-- Orbiting Product Nodes (wrapper handles position; inner card counter-rotates to stay upright) -->
+          <div class="orbit-cw absolute inset-0">
+            <!-- Top: Packaging Boxes -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+              <a href="#what-we-do"
+                class="orbit-ccw flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-900/95 border border-cyan-400/40 shadow-lg shadow-cyan-500/15 backdrop-blur-md hover:border-cyan-300 transition">
+                <img src="assets/images/packaging-box-sample.jpeg" alt="Packaging Boxes"
+                  class="w-8 h-8 rounded-xl object-cover ring-1 ring-white/20" />
+                <div class="text-left pr-1">
+                  <p class="text-[11px] font-bold text-white leading-tight whitespace-nowrap">Packaging</p>
+                  <p class="text-[9px] text-cyan-300 font-medium whitespace-nowrap">Monocartons</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Right: Agarbatti Boxes -->
+            <div class="absolute top-1/2 -right-5 -translate-y-1/2">
+              <a href="#gallery"
+                class="orbit-ccw flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-900/95 border border-pink-400/40 shadow-lg shadow-pink-500/15 backdrop-blur-md hover:border-pink-300 transition">
+                <img src="assets/images/bo-printexx.png" alt="Agarbatti Box"
+                  class="w-8 h-8 rounded-xl object-contain bg-white p-0.5 ring-1 ring-white/20" />
+                <div class="text-left pr-1">
+                  <p class="text-[11px] font-bold text-white leading-tight whitespace-nowrap">Agarbatti</p>
+                  <p class="text-[9px] text-pink-300 font-medium whitespace-nowrap">Custom Boxes</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Bottom: Stickers & Labels -->
+            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2">
+              <a href="#what-we-do"
+                class="orbit-ccw flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-900/95 border border-amber-400/40 shadow-lg shadow-amber-500/15 backdrop-blur-md hover:border-amber-300 transition">
+                <img src="assets/images/stickers-labels-hq.jpg" alt="Stickers & Labels"
+                  class="w-8 h-8 rounded-xl object-cover ring-1 ring-white/20" />
+                <div class="text-left pr-1">
+                  <p class="text-[11px] font-bold text-white leading-tight whitespace-nowrap">PVC &amp; UV</p>
+                  <p class="text-[9px] text-amber-300 font-medium whitespace-nowrap">Custom Stickers</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Left: Office Stationery -->
+            <div class="absolute top-1/2 -left-5 -translate-y-1/2">
+              <a href="#what-we-do"
+                class="orbit-ccw flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-slate-900/95 border border-indigo-400/40 shadow-lg shadow-indigo-500/15 backdrop-blur-md hover:border-indigo-300 transition">
+                <img src="assets/images/office-stationery-hq.jpg" alt="Office Stationery"
+                  class="w-8 h-8 rounded-xl object-cover ring-1 ring-white/20" />
+                <div class="text-left pr-1">
+                  <p class="text-[11px] font-bold text-white leading-tight whitespace-nowrap">Stationery</p>
+                  <p class="text-[9px] text-indigo-300 font-medium whitespace-nowrap">Brochures</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Centerpiece Printex Hub -->
+          <div
+            class="float-hub relative z-10 w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-white/20 shadow-[0_0_45px_rgba(99,102,241,0.35)] flex flex-col items-center justify-center text-center p-5 backdrop-blur-xl">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-2 shadow-lg shadow-indigo-500/20 flex items-center justify-center mb-2.5">
+              <img src="assets/images/printex-logo.png" alt="Printex Logo" class="w-full h-full object-contain" />
+            </div>
+            <span class="text-xs font-extrabold tracking-widest uppercase text-white">Printex</span>
+            <span class="text-[10px] font-semibold text-cyan-300 mt-0.5">Design • Print • Pack</span>
+            <div class="mt-2.5 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
   <!-- WHAT WE DO -->
-  <section id="what-we-do" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="what-we-do" class="py-20 relative overflow-hidden cmyk-studio-bg">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-14">
       <span
-        class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 font-semibold text-xs uppercase tracking-wider">What
+        class="inline-block px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200 text-indigo-700 font-semibold text-xs uppercase tracking-wider shadow-xs">What
         We Do</span>
       <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">Complete Printing Solutions Under One Roof
       </h2>
@@ -202,7 +435,7 @@
       <div
         class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative h-56 overflow-hidden bg-slate-100">
-          <img src="assets/images/pharma-packaging-demo.svg" alt="Pharmaceutical Packaging Boxes"
+          <img src="assets/images/pharma-packaging-hq.jpg" alt="Pharmaceutical Packaging Boxes"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span
             class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-teal-600/90 text-white text-[11px] font-semibold backdrop-blur">Pharma
@@ -246,7 +479,7 @@
       <div
         class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative h-56 overflow-hidden bg-slate-100">
-          <img src="assets/images/office-stationery.jpg" alt="Stationery and Office Printing"
+          <img src="assets/images/office-stationery-hq.jpg" alt="Stationery and Office Printing"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span
             class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-600/90 text-white text-[11px] font-semibold backdrop-blur">Stationery
@@ -277,7 +510,7 @@
       <div
         class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative h-56 overflow-hidden bg-slate-100">
-          <img src="assets/images/cosmetic-labels-demo.svg" alt="All Types Customised Stickers and Labels"
+          <img src="assets/images/stickers-labels-hq.jpg" alt="All Types Customised Stickers and Labels"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span
             class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-violet-600/90 text-white text-[11px] font-semibold backdrop-blur">Stickers
@@ -286,7 +519,7 @@
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="text-lg font-bold text-slate-900">All Types Customised Stickers &amp; Labels</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Waterproof, die-cut, roll labels, cosmetic bottle
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Waterproof, die-cut, cosmetic bottle
               labels, UV stickers, dome labels, and radium stickers.</p>
             <div class="mt-3 flex flex-wrap gap-1.5">
               <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-medium">PVC /
@@ -308,7 +541,7 @@
       <div
         class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative h-56 overflow-hidden bg-slate-100">
-          <img src="assets/images/pamphlets-certificates.jpg" alt="Pamphlets and Certificates Printing"
+          <img src="assets/images/pamphlets-certificates-hq.jpg" alt="Pamphlets and Certificates Printing"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span
             class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-600/90 text-white text-[11px] font-semibold backdrop-blur">Pamphlets
@@ -397,7 +630,7 @@
       <div
         class="group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
         <div class="relative h-56 overflow-hidden bg-slate-100">
-          <img src="assets/images/industrial-labels-stickers.jpg" alt="Industrial Labels, PC Stickers and Safety Signs"
+          <img src="assets/images/industrial-labels-hq.jpg" alt="Industrial Labels, PC Stickers and Safety Signs"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span
             class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-rose-600/90 text-white text-[11px] font-semibold backdrop-blur">Industrial
@@ -420,50 +653,52 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how-it-works" class="py-20 bg-white border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="how-it-works" class="py-20 relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white border-y border-white/10">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(6,182,212,0.16),_transparent_45%),radial-gradient(circle_at_bottom_right,_rgba(236,72,153,0.14),_transparent_45%)]"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span
-          class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 font-semibold text-xs uppercase tracking-wider">How
+          class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-300 font-semibold text-xs uppercase tracking-wider">How
           It Works</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">From Your Idea to Final Print in 4 Simple
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-white">From Your Idea to Final Print in 4 Simple
           Steps</h2>
-        <p class="mt-3 text-slate-600">Clear workflow so every order is accurate, on-time, and hassle-free.</p>
+        <p class="mt-3 text-slate-300">Clear workflow so every order is accurate, on-time, and hassle-free.</p>
       </div>
 
       <div class="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-cyan-400/50 hover:-translate-y-1 transition-all duration-300">
           <span
-            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-indigo-600/20">01</span>
-          <h3 class="text-lg font-bold text-slate-900">Share Requirement</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Send your design file, size, material preference, and
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-cyan-500/25">01</span>
+          <h3 class="text-lg font-bold text-white">Share Requirement</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Send your design file, size, material preference, and
             quantity via form or WhatsApp.</p>
         </div>
 
-        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-pink-400/50 hover:-translate-y-1 transition-all duration-300">
           <span
-            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-indigo-600/20">02</span>
-          <h3 class="text-lg font-bold text-slate-900">Design &amp; Sample Proof</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">We prepare graphic artwork or share a digital/physical
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-pink-500/25">02</span>
+          <h3 class="text-lg font-bold text-white">Design &amp; Sample Proof</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">We prepare graphic artwork or share a digital/physical
             sample for your approval.</p>
         </div>
 
-        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-amber-400/50 hover:-translate-y-1 transition-all duration-300">
           <span
-            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-indigo-600/20">03</span>
-          <h3 class="text-lg font-bold text-slate-900">Precision Printing</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Printed on CMYK offset, screen, or digital machines
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-amber-500/25">03</span>
+          <h3 class="text-lg font-bold text-white">Precision Printing</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Printed on CMYK offset, screen, or digital machines
             with accurate die-cutting &amp; finishing.</p>
         </div>
 
-        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+        <div class="p-7 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-indigo-400/50 hover:-translate-y-1 transition-all duration-300">
           <span
-            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md shadow-indigo-600/20">04</span>
-          <h3 class="text-lg font-bold text-slate-900">QC &amp; Delivery</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Every batch is quality-checked, safely packed, and
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/25">04</span>
+          <h3 class="text-lg font-bold text-white">QC &amp; Delivery</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Every batch is quality-checked, safely packed, and
             dispatched on schedule.</p>
         </div>
       </div>
@@ -471,9 +706,9 @@
   </section>
 
   <!-- INDUSTRIES WE SERVE -->
-  <section class="py-14 bg-slate-100/80 border-b border-slate-200">
+  <section class="py-14 bg-gradient-to-r from-cyan-50/80 via-indigo-50/80 to-pink-50/80 border-b border-indigo-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-6">Industries We Serve</p>
+      <p class="text-xs font-bold uppercase tracking-widest text-indigo-700/80 mb-6">Industries We Serve</p>
       <div class="flex flex-wrap justify-center gap-3">
         <span
           class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-slate-700 shadow-xs">Automotive
@@ -497,142 +732,142 @@
     </div>
   </section>
 
-  <!-- PHOTOS & VIDEOS GALLERY -->
-  <section id="gallery" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <span
-          class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 font-semibold text-xs uppercase tracking-wider">Our
-          Work</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">Photos &amp; Machine Videos</h2>
-      </div>
-      <div class="flex gap-2">
-        <button data-filter="all"
-          class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm">All</button>
-        <button data-filter="photo"
-          class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Photos</button>
-        <button data-filter="video"
-          class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Videos</button>
-      </div>
-    </div>
-
-    <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/industrial-labels-stickers.jpg">
-        <img src="assets/images/industrial-labels-stickers.jpg" alt="Industrial Labels, PC and Safety Stickers"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-rose-300">Industrial Labels</span>
-            <p class="text-white text-base font-bold">PC Stickers, Safety Signs &amp; Asset Tags</p>
-          </div>
+  <!-- PHOTOS GALLERY — INTERACTIVE PRINT SAMPLE BOOK -->
+  <section id="gallery" class="py-20 cmyk-studio-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-white/90 border border-indigo-200 text-indigo-700 font-semibold text-xs uppercase tracking-wider shadow-xs">Our
+            Work • Sample Book</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900">Product &amp; Print Sample Book</h2>
+          <p class="mt-1.5 text-sm text-slate-600">Flip through our print samples, printing types, and material finishes.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="book-prev" type="button" aria-label="Previous Page"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-800 border border-slate-300/80 text-sm font-bold shadow-xs transition cursor-pointer">
+            &larr; Prev Page
+          </button>
+          <span id="book-counter"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold tracking-wider">
+            01 / 09
+          </span>
+          <button id="book-next" type="button" aria-label="Next Page"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-bold shadow-md shadow-indigo-600/20 transition cursor-pointer">
+            Next Page &rarr;
+          </button>
         </div>
       </div>
 
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/print-finishes-demo.svg">
-        <img src="assets/images/print-finishes-demo.svg" alt="Premium Print Finishes and Material Swatches"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-indigo-300">Print Finishes</span>
-            <p class="text-white text-base font-bold">CMYK Offset, Gold Foil, Spot UV &amp; Die-Cut</p>
+      <!-- Printing Press Machine Header & Paper Output Slot -->
+      <div class="relative z-10 mx-auto max-w-6xl rounded-t-3xl bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 border border-slate-700/80 px-5 pt-4 pb-3 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]"></span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-200">
+              Printex Press Output • Live Sample Feed
+            </span>
           </div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold">C</span>
+            <span class="px-2 py-0.5 rounded bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[10px] font-bold">M</span>
+            <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">Y</span>
+            <span class="px-2 py-0.5 rounded bg-white/15 border border-white/30 text-white text-[10px] font-bold">K</span>
+          </div>
+        </div>
+
+        <!-- Moving Printhead Rail -->
+        <div class="relative h-2.5 rounded-full bg-slate-950 border border-slate-700/80 overflow-hidden mb-2.5">
+          <div class="press-carriage absolute top-0 bottom-0 w-24 sm:w-32 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-500 shadow-[0_0_14px_rgba(34,211,238,0.8)]"></div>
+        </div>
+
+        <!-- Paper Output Slot -->
+        <div class="h-3 rounded-lg bg-black border border-slate-800 shadow-[inset_0_4px_10px_rgba(0,0,0,0.95)] flex items-center justify-around px-6">
+          <span class="w-10 h-1 rounded-full bg-slate-700/70"></span>
+          <span class="w-10 h-1 rounded-full bg-slate-700/70"></span>
+          <span class="w-10 h-1 rounded-full bg-slate-700/70"></span>
+          <span class="hidden sm:inline-block w-10 h-1 rounded-full bg-slate-700/70"></span>
         </div>
       </div>
 
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/ap-enterprise-board.jpeg">
-        <img src="assets/images/ap-enterprise-board.jpeg" alt="Printex Facility"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
+      <!-- Open Book Spread Emerging from Press Slot -->
+      <div class="overflow-hidden -mt-1 pt-1 px-1 sm:px-3 pb-4">
+      <div id="printex-book"
+        class="book-shell relative rounded-b-3xl rounded-t-xl overflow-hidden border border-slate-300/80 bg-white grid lg:grid-cols-2 min-h-[430px]">
+
+        <!-- Center Book Spine Shadow (Desktop) -->
+        <div class="hidden lg:block book-spine pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 z-20"></div>
+
+        <!-- Left Page: Full-Bleed Sample Photo -->
+        <div id="book-left-page"
+          class="relative bg-slate-900 min-h-[290px] sm:min-h-[380px] lg:min-h-[450px] overflow-hidden group cursor-pointer">
+          <img id="book-img" src="assets/images/industrial-labels-hq.jpg" alt="Industrial Labels"
+            class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"></div>
+          <span id="book-badge"
+            class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-rose-600/90 text-white text-xs font-bold uppercase tracking-wider backdrop-blur">
+            Industrial Labels
+          </span>
+          <span
+            class="absolute bottom-4 left-4 px-3 py-1.5 rounded-xl bg-black/55 text-white text-xs font-semibold backdrop-blur border border-white/15">
+            Click photo to zoom
+          </span>
+        </div>
+
+        <!-- Right Page: Printing Type & Spec Sheet -->
+        <div id="book-right-page"
+          class="bg-[#fdfbf7] p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200/80">
           <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-cyan-300">Facility</span>
-            <p class="text-white text-base font-bold">Printex — Ahmedabad</p>
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-200/80">
+              <span id="book-spread-label"
+                class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-600">
+                Printex Catalogue • Page 01
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+              </div>
+            </div>
+
+            <h3 id="book-title" class="mt-5 text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              PC Stickers, Safety Signs &amp; Asset Tags
+            </h3>
+            <p id="book-desc" class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Heavy-duty polycarbonate control panel overlays, brushed metallic QR/barcode asset tags, and industrial safety warning decals.
+            </p>
+
+            <!-- Printing Type & Material Specs -->
+            <div class="mt-6 grid sm:grid-cols-2 gap-3">
+              <div class="spec-box p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Printing Type</p>
+                <p id="book-print-type" class="mt-1 text-sm font-bold text-slate-900">Screen &amp; UV Digital Print</p>
+              </div>
+              <div class="spec-box p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Material &amp; Finish</p>
+                <p id="book-material" class="mt-1 text-sm font-bold text-slate-900">Polycarbonate • Matte / Gloss</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <button id="book-zoom-btn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              View Full Photo
+            </button>
+            <a id="book-quote-btn" href="#contact"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-600/20 transition">
+              Get Quote for This &rarr;
+            </a>
           </div>
         </div>
       </div>
-
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/office-stationery.jpg">
-        <img src="assets/images/office-stationery.jpg" alt="Stationery and Office Printing"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-300">Stationery &amp;
-              Office</span>
-            <p class="text-white text-base font-bold">Visiting Card, Letterhead, Bill Book, Envelope &amp; Pen</p>
-          </div>
-        </div>
       </div>
 
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/roll-labels-demo.svg">
-        <img src="assets/images/roll-labels-demo.svg" alt="Custom Roll Labels, Waterproof Vinyl and Die-Cut Stickers"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-lime-300">Stickers &amp; Labels</span>
-            <p class="text-white text-base font-bold">All Types Customised Stickers &amp; 3D Dome Labels</p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/pamphlets-certificates.jpg">
-        <img src="assets/images/pamphlets-certificates.jpg" alt="Pamphlets and Certificates"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-amber-300">Commercial Print</span>
-            <p class="text-white text-base font-bold">Pamphlets, Flyers &amp; Gold-Foil Certificates</p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/doctor-files.jpg">
-        <img src="assets/images/doctor-files.jpg" alt="Doctor Files and Patient Folders"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-cyan-300">Medical Print</span>
-            <p class="text-white text-base font-bold">Doctor Files &amp; Patient Record Folders</p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/banners-vinyl-signage.jpg">
-        <img src="assets/images/banners-vinyl-signage.jpg" alt="Banners, Vinyl, One Way Vision and Foam Sheet"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-sky-300">Banners &amp; Signage</span>
-            <p class="text-white text-base font-bold">Banners, Vinyl, One Way Vision &amp; Foam Sheet</p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="gallery-item cursor-pointer group relative rounded-3xl overflow-hidden bg-slate-200 h-72 shadow-sm hover:shadow-xl transition"
-        data-type="photo" data-src="assets/images/pharma-packaging-demo.svg">
-        <img src="assets/images/pharma-packaging-demo.svg" alt="Pharmaceutical Packaging Boxes"
-          class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent flex items-end p-5">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-teal-300">Pharma Packaging</span>
-            <p class="text-white text-base font-bold">Pharmaceutical Packaging &amp; Monocarton Boxes</p>
-          </div>
-        </div>
+      <!-- Thumbnail Page Strip -->
+      <div id="book-thumbs" class="mt-6 flex gap-3 overflow-x-auto pb-2 snap-x">
+        <!-- Populated by script -->
       </div>
     </div>
   </section>
@@ -641,85 +876,246 @@
   <section id="contact" class="py-20 bg-slate-950 text-white relative overflow-hidden">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_rgba(99,102,241,0.22),_transparent_50%)]">
     </div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- Contact Details Header & 2-Column Info -->
       <div>
-        <span class="text-indigo-400 font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold">Ready to Print? Request a Free Quote</h2>
-        <p class="mt-4 text-slate-300 leading-relaxed">
-          Tell us what you need printed — stickers, packaging boxes, brochures, visiting cards, or custom industrial
-          labels. Our team will reply quickly.
-        </p>
+        <span class="text-indigo-400 font-semibold text-xs uppercase tracking-wider">Get In Touch</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Contact Printex</h2>
 
-        <div class="mt-8 space-y-4 text-sm text-slate-300">
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-            <p class="text-xs uppercase tracking-wider text-indigo-300 font-semibold">Phone / WhatsApp</p>
-            <p class="text-white font-semibold mt-1">+91 76987 43967 &nbsp;|&nbsp; +91 7698743406</p>
+        <div class="mt-8 grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <!-- Left: Address & Hours -->
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">Address</h3>
+              <p class="mt-1.5 text-slate-200 text-sm sm:text-base leading-relaxed">
+                1-8, Swapna Shrushti Complex, Near Shalby Hospital, Nava Naroda, Ahmedabad, Gujarat 382330
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">Hours</h3>
+              <p class="mt-1.5 text-slate-200 text-sm sm:text-base">Mon to Sat, 10 AM to 7 PM</p>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-            <p class="text-xs uppercase tracking-wider text-indigo-300 font-semibold">Email</p>
-            <p class="text-white font-semibold mt-1">printexahmedabad@gmail.com</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-            <p class="text-xs uppercase tracking-wider text-indigo-300 font-semibold">Office Address</p>
-            <p class="text-white font-medium mt-1">1-8, Swapna Shrushti Complex, Near Shalby Hospital, Nava Naroda,
-              Ahmedabad - 382330</p>
-          </div>
-        </div>
 
-        <div class="mt-6">
-          <a href="assets/docs/ap-enterprise-catalogue.pdf" target="_blank"
-            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
-            Download Full Product Catalogue (PDF) &rarr;
-          </a>
+          <!-- Right: Phone, Email & Quick Action Buttons -->
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">Phone / WhatsApp</h3>
+              <p class="mt-1.5 text-slate-100 text-sm sm:text-base font-semibold">
+                <a href="tel:+917698743967" class="hover:text-cyan-300 transition">+91 76987 43967</a>
+                <span class="mx-2 text-slate-500">|</span>
+                <a href="tel:+917698743406" class="hover:text-cyan-300 transition">+91 76987 43406</a>
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">Email</h3>
+              <p class="mt-1.5 text-sm sm:text-base">
+                <a href="mailto:printexahmedabad@gmail.com?subject=Printing%20Inquiry%20-%20Printex"
+                  class="text-slate-100 underline decoration-indigo-400/60 underline-offset-4 hover:text-cyan-300 transition">
+                  printexahmedabad@gmail.com
+                </a>
+              </p>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="tel:+917698743967"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white text-sm font-semibold shadow-lg shadow-rose-600/25 transition">
+                Call now
+              </a>
+              <a href="https://wa.me/917698743967?text=Hi%20Printex%2C%20I%20want%20a%20printing%20quote"
+                target="_blank" rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg shadow-emerald-600/20 transition">
+                WhatsApp
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=printexahmedabad@gmail.com&su=Printing%20Inquiry%20-%20Printex&body=Hi%20Printex%20Team%2C%0A%0AI%20would%20like%20to%20inquire%20about%3A%0A-%20Product%2FService%3A%20%0A-%20Size%20%26%20Quantity%3A%20%0A-%20Phone%3A%20"
+                target="_blank" rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 backdrop-blur transition">
+                Email us
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Swapna+Shrushti+Complex+Near+Shalby+Hospital+Nava+Naroda+Ahmedabad+382330"
+                target="_blank" rel="noopener noreferrer"
+                class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 backdrop-blur transition">
+                Get directions
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <form id="quote-form" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
-        <h3 class="text-xl font-bold text-slate-900 mb-2">Send Your Printing Inquiry</h3>
+      <!-- Full-Width Embedded Google Map -->
+      <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-slate-900 shadow-2xl">
+        <iframe
+          title="Printex Location Map — Swapna Shrushti Complex, Nava Naroda, Ahmedabad"
+          src="https://maps.google.com/maps?q=Swapna%20Shrushti%20Complex%2C%20Near%20Shalby%20Hospital%2C%20Nava%20Naroda%2C%20Ahmedabad%20382330&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-72 sm:h-96 border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+
+      <!-- Quote Inquiry Form & Catalogue -->
+      <div class="pt-4 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <label class="block text-sm font-semibold mb-1">Your Name</label>
-          <input type="text" required placeholder="e.g. Rahul Sharma"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <span class="text-indigo-400 font-semibold text-sm uppercase tracking-wider">Quick Quote</span>
+          <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold">Ready to Print? Request a Free Quote</h3>
+          <p class="mt-4 text-slate-300 leading-relaxed">
+            Tell us what you need printed — stickers, packaging boxes, brochures, visiting cards, or custom industrial
+            labels. Our team will reply quickly.
+          </p>
+          <div class="mt-6">
+            <a href="assets/docs/ap-enterprise-catalogue.pdf" target="_blank"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 transition">
+              Download Full Product Catalogue (PDF) &rarr;
+            </a>
+          </div>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
+
+        <form id="quote-form" class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-2xl">
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Send Your Printing Inquiry</h3>
           <div>
-            <label class="block text-sm font-semibold mb-1">Phone / WhatsApp</label>
-            <input type="tel" required placeholder="+91 76987 43967"
+            <label class="block text-sm font-semibold mb-1">Your Name</label>
+            <input type="text" required placeholder="e.g. Rahul Sharma"
               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Printing Type</label>
-            <select id="printing-type"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option>Stationery &amp; Office (Visiting Card, Letterhead, Bill Book, Envelope, Custom Pen)</option>
-              <option>All Types Customised Stickers &amp; Labels</option>
-              <option>Pamphlets &amp; Certificates</option>
-              <option>Doctor Files</option>
-              <option>Banners, Vinyl, One Way Vision &amp; Foam Sheet</option>
-              <option>Packaging &amp; Monocarton Boxes</option>
-              <option>Pharmaceutical Packaging Boxes</option>
-              <option>Other Custom Print</option>
-            </select>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Phone / WhatsApp</label>
+              <input type="tel" required placeholder="+91 76987 43967"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Printing Type</label>
+              <select id="printing-type"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option>Stationery &amp; Office (Visiting Card, Letterhead, Bill Book, Envelope, Custom Pen)</option>
+                <option>All Types Customised Stickers &amp; Labels</option>
+                <option>Pamphlets &amp; Certificates</option>
+                <option>Doctor Files</option>
+                <option>Banners, Vinyl, One Way Vision &amp; Foam Sheet</option>
+                <option>Packaging &amp; Monocarton Boxes</option>
+                <option>Pharmaceutical Packaging Boxes</option>
+                <option>Other Custom Print</option>
+              </select>
+            </div>
           </div>
-        </div>
-        <div>
-          <label class="block text-sm font-semibold mb-1">Requirement Details (Size, Quantity)</label>
-          <textarea rows="3" required placeholder="Share approximate size and quantity..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        </div>
-        <button type="submit"
-          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold transition shadow-lg shadow-indigo-600/25">
-          Send Inquiry
-        </button>
-        <p id="form-status" class="hidden text-sm text-emerald-600 font-medium text-center"></p>
-      </form>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Requirement Details (Size, Quantity)</label>
+            <textarea rows="3" required placeholder="Share approximate size and quantity..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold transition shadow-lg shadow-indigo-600/25">
+            Send Inquiry
+          </button>
+          <p id="form-status" class="hidden text-sm text-emerald-600 font-medium text-center"></p>
+        </form>
+      </div>
+
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-black text-slate-400 py-6 text-center text-sm">
-    <p>&copy; <span id="year"></span> Printex. All rights reserved.</p>
+  <footer class="relative bg-slate-950 text-slate-300 border-t border-white/10 overflow-hidden">
+    <!-- CMYK Top Hairline Accent -->
+    <div class="h-1 w-full flex">
+      <div class="flex-1 bg-cyan-500"></div>
+      <div class="flex-1 bg-pink-500"></div>
+      <div class="flex-1 bg-amber-400"></div>
+      <div class="flex-1 bg-indigo-500"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+      <!-- Col 1: Brand & CMYK Swatch -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="#home" class="inline-flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-white p-1.5 shadow-md flex items-center justify-center">
+            <img src="assets/images/printex-logo.png" alt="Printex Logo" class="w-full h-full object-contain" />
+          </span>
+          <div>
+            <span class="block font-display text-lg font-extrabold text-white tracking-tight">Printex</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-widest text-cyan-300">Design • Print • Pack</span>
+          </div>
+        </a>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+          Precision offset, screen, and digital printing for packaging boxes, stickers, corporate stationery, and retail cartons in Ahmedabad.
+        </p>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-[10px] font-bold border border-cyan-500/25">C</span>
+          <span class="px-2 py-0.5 rounded-md bg-pink-500/15 text-pink-300 text-[10px] font-bold border border-pink-500/25">M</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 text-[10px] font-bold border border-amber-400/25">Y</span>
+          <span class="px-2 py-0.5 rounded-md bg-white/10 text-white text-[10px] font-bold border border-white/20">K</span>
+          <span class="text-xs text-slate-500 ml-1">CMYK Precision Print</span>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="lg:col-span-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-4">Quick Links</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#home" class="text-slate-400 hover:text-white transition">Home</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">What We Do</a></li>
+          <li><a href="#how-it-works" class="text-slate-400 hover:text-white transition">How It Works</a></li>
+          <li><a href="#gallery" class="text-slate-400 hover:text-white transition">Our Work</a></li>
+          <li><a href="assets/docs/ap-enterprise-catalogue.pdf" target="_blank" class="text-slate-400 hover:text-white transition">Catalogue (PDF)</a></li>
+          <li><a href="#contact" class="text-slate-400 hover:text-white transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Our Services -->
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-4">Our Services</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Packaging &amp; Monocarton Boxes</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Pharmaceutical Packaging</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Agarbatti &amp; Retail Cartons</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Customised Stickers &amp; Labels</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Office Stationery Printing</a></li>
+          <li><a href="#what-we-do" class="text-slate-400 hover:text-white transition">Banners, Vinyl &amp; Signage</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Contact Info & Back to Top -->
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-4">Visit &amp; Connect</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          1-8, Swapna Shrushti Complex, Near Shalby Hospital, Nava Naroda, Ahmedabad - 382330
+        </p>
+        <p class="text-sm font-semibold text-white">
+          <a href="tel:+917698743967" class="hover:text-cyan-300 transition">+91 76987 43967</a>
+          <span class="text-slate-600 mx-1.5">|</span>
+          <a href="tel:+917698743406" class="hover:text-cyan-300 transition">+91 76987 43406</a>
+        </p>
+        <p class="text-sm">
+          <a href="mailto:printexahmedabad@gmail.com" class="text-slate-300 hover:text-cyan-300 underline decoration-white/20 underline-offset-4 transition">
+            printexahmedabad@gmail.com
+          </a>
+        </p>
+        <div class="pt-2">
+          <a href="#home"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition">
+            Back to Top &uarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/10 bg-black/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; <span id="year"></span> Printex. All rights reserved.</p>
+        <p class="text-slate-500">Ahmedabad, Gujarat, India • Mon–Sat, 10 AM – 7 PM</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- Floating Dark/Light Theme Toggle -->
+  <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode"
+    class="fixed bottom-24 right-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-white text-slate-800 border border-slate-300/80 shadow-lg text-xs font-bold backdrop-blur transition hover:-translate-y-0.5">
+    <span id="theme-icon">🌙</span>
+    <span id="theme-label">Dark</span>
+  </button>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/917698743967?text=Hi%20Printex%2C%20I%20want%20a%20printing%20quote" target="_blank"
@@ -739,6 +1135,232 @@
   </div>
 
   <script src="script.js?v=3"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (!btn) return;
+      function applyTheme(isDark) {
+        document.body.classList.toggle('dark-mode', isDark);
+        icon.textContent = isDark ? '☀️' : '🌙';
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+      if (localStorage.getItem('printex-theme') === 'dark') applyTheme(true);
+      btn.addEventListener('click', function () {
+        const next = !document.body.classList.contains('dark-mode');
+        applyTheme(next);
+        localStorage.setItem('printex-theme', next ? 'dark' : 'light');
+      });
+    })();
+
+    (function () {
+      const pages = [
+        {
+          img: 'assets/images/industrial-labels-hq.jpg',
+          badge: 'Industrial Labels',
+          title: 'PC Stickers, Safety Signs & Asset Tags',
+          desc: 'Heavy-duty polycarbonate control panel overlays, brushed metallic QR/barcode asset tags, and industrial safety warning decals.',
+          printType: 'Screen & UV Digital Print',
+          material: 'Polycarbonate • Matte / Gloss',
+          service: 'All Types Customised Stickers & Labels'
+        },
+        {
+          img: 'assets/images/pharma-packaging-hq.jpg',
+          badge: 'Pharma Packaging',
+          title: 'Pharmaceutical Packaging & Monocarton Boxes',
+          desc: 'Precision-printed medicine monocartons, syrup cartons, and tablet boxes with sharp batch, MRP, and barcode clarity.',
+          printType: 'CMYK Offset & Spot UV',
+          material: '300–350 GSM SBS / Cyber XL',
+          service: 'Pharmaceutical Packaging Boxes'
+        },
+        {
+          img: 'assets/images/office-stationery-hq.jpg',
+          badge: 'Stationery & Office',
+          title: 'Visiting Card, Letterhead, Bill Book & Envelope',
+          desc: 'Complete corporate stationery set designed and printed with crisp brand consistency for offices and businesses.',
+          printType: 'Offset & Digital HD Print',
+          material: 'Bond Paper / Matte Laminated',
+          service: 'Stationery & Office (Visiting Card, Letterhead, Bill Book, Envelope, Custom Pen)'
+        },
+        {
+          img: 'assets/images/stickers-labels-hq.jpg',
+          badge: 'Stickers & Labels',
+          title: 'All Types Customised Stickers & 3D Dome Labels',
+          desc: 'Waterproof die-cut vinyl stickers, cosmetic bottle labels, UV stickers, 3D epoxy dome labels, and radium stickers.',
+          printType: 'UV, Solvent & Screen Print',
+          material: 'PVC / S-PVC • Die-Cut / Dome',
+          service: 'All Types Customised Stickers & Labels'
+        },
+        {
+          img: 'assets/images/pamphlets-certificates-hq.jpg',
+          badge: 'Commercial Print',
+          title: 'Pamphlets, Flyers & Gold-Foil Certificates',
+          desc: 'High-resolution promotional pamphlets, tri-fold brochures, flyers, and textured gold-foil embossed certificates.',
+          printType: 'CMYK Offset & Hot Foil',
+          material: '130–300 GSM Art / Textured',
+          service: 'Pamphlets & Certificates'
+        },
+        {
+          img: 'assets/images/doctor-files.jpg',
+          badge: 'Medical Print',
+          title: 'Doctor Files & Patient Record Folders',
+          desc: 'Durable die-cut doctor files, hospital patient record folders, and clinic prescription pads with custom branding.',
+          printType: 'Multicolor Offset Print',
+          material: '300 GSM Card • Die-Cut',
+          service: 'Doctor Files'
+        },
+        {
+          img: 'assets/images/banners-vinyl-signage.jpg',
+          badge: 'Banners & Signage',
+          title: 'Banners, Vinyl, One Way Vision & Foam Sheet',
+          desc: 'Weatherproof outdoor & indoor large-format printing for shops, showrooms, events, and commercial branding.',
+          printType: 'Eco-Solvent & Flex Print',
+          material: 'Star Flex / Vinyl / Sunboard',
+          service: 'Banners, Vinyl, One Way Vision & Foam Sheet'
+        },
+        {
+          img: 'assets/images/print-finishes-demo.svg',
+          badge: 'Print Finishes',
+          title: 'CMYK Offset, Gold Foil, Spot UV & Die-Cut',
+          desc: 'Premium post-press finishes including metallic foil stamping, raised Spot UV, matte/velvet lamination, and custom die-cuts.',
+          printType: 'Offset + Finishing Suite',
+          material: 'Spot UV / Foil / Lamination',
+          service: 'Packaging & Monocarton Boxes'
+        },
+        {
+          img: 'assets/images/ap-enterprise-board.jpeg',
+          badge: 'Facility',
+          title: 'Printex — Nava Naroda, Ahmedabad',
+          desc: 'In-house design, printing, die-cutting, and quality control under one roof at Swapna Shrushti Complex, Nava Naroda.',
+          printType: 'Full-Service Print House',
+          material: 'Design • Print • Pack',
+          service: 'Other Custom Print'
+        }
+      ];
+
+      let idx = 0;
+      const bookEl = document.getElementById('printex-book');
+      const imgEl = document.getElementById('book-img');
+      const badgeEl = document.getElementById('book-badge');
+      const spreadLabelEl = document.getElementById('book-spread-label');
+      const titleEl = document.getElementById('book-title');
+      const descEl = document.getElementById('book-desc');
+      const printTypeEl = document.getElementById('book-print-type');
+      const materialEl = document.getElementById('book-material');
+      const counterEl = document.getElementById('book-counter');
+      const thumbsEl = document.getElementById('book-thumbs');
+      const prevBtn = document.getElementById('book-prev');
+      const nextBtn = document.getElementById('book-next');
+      const leftPage = document.getElementById('book-left-page');
+      const zoomBtn = document.getElementById('book-zoom-btn');
+      const quoteBtn = document.getElementById('book-quote-btn');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxContent = document.getElementById('lightbox-content');
+      const printingSelect = document.getElementById('printing-type');
+
+      if (!bookEl || !thumbsEl) return;
+
+      function renderThumbs() {
+        thumbsEl.innerHTML = pages.map((p, i) => `
+          <button type="button" data-idx="${i}"
+            class="snap-start shrink-0 flex items-center gap-2.5 p-2 pr-3.5 rounded-2xl border text-left transition cursor-pointer ${
+              i === idx
+                ? 'bg-slate-900 text-white border-indigo-500 shadow-md'
+                : 'bg-white/90 hover:bg-white text-slate-700 border-slate-200'
+            }">
+            <img src="${p.img}" alt="${p.badge}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider ${i === idx ? 'text-cyan-300' : 'text-indigo-600'}">Page 0${i + 1}</p>
+              <p class="text-xs font-bold whitespace-nowrap">${p.badge}</p>
+            </div>
+          </button>
+        `).join('');
+
+        const buttons = thumbsEl.querySelectorAll('button');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            showPage(Number(btn.dataset.idx));
+            restartAutoPlay();
+          });
+        });
+
+        const activeBtn = buttons[idx];
+        if (activeBtn) {
+          const targetLeft = activeBtn.offsetLeft - thumbsEl.clientWidth / 2 + activeBtn.clientWidth / 2;
+          thumbsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+
+      function showPage(newIdx) {
+        idx = (newIdx + pages.length) % pages.length;
+        const p = pages[idx];
+        bookEl.classList.remove('page-turn-anim');
+        void bookEl.offsetWidth;
+        bookEl.classList.add('page-turn-anim');
+
+        imgEl.src = p.img;
+        imgEl.alt = p.title;
+        badgeEl.textContent = p.badge;
+        spreadLabelEl.textContent = `Printex Catalogue • Page 0${idx + 1}`;
+        titleEl.textContent = p.title;
+        descEl.textContent = p.desc;
+        printTypeEl.textContent = p.printType;
+        materialEl.textContent = p.material;
+        counterEl.textContent = `0${idx + 1} / 0${pages.length}`;
+        renderThumbs();
+      }
+
+      function openZoom() {
+        if (!lightbox || !lightboxContent) return;
+        const p = pages[idx];
+        lightboxContent.innerHTML = `<img src="${p.img}" alt="${p.title}" class="max-h-[85vh] rounded-2xl shadow-2xl object-contain" />`;
+        lightbox.classList.remove('hidden');
+      }
+
+      let autoTimer = null;
+      let isPaused = false;
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => {
+          const lightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+          if (!isPaused && !lightboxOpen) showPage(idx + 1);
+        }, 3800);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAutoPlay() {
+        startAutoPlay();
+      }
+
+      bookEl.addEventListener('mouseenter', () => { isPaused = true; });
+      bookEl.addEventListener('mouseleave', () => { isPaused = false; });
+
+      prevBtn.addEventListener('click', () => { showPage(idx - 1); restartAutoPlay(); });
+      nextBtn.addEventListener('click', () => { showPage(idx + 1); restartAutoPlay(); });
+      leftPage.addEventListener('click', openZoom);
+      zoomBtn.addEventListener('click', openZoom);
+      quoteBtn.addEventListener('click', () => {
+        if (printingSelect) printingSelect.value = pages[idx].service;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox && !lightbox.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') { showPage(idx + 1); restartAutoPlay(); }
+        if (e.key === 'ArrowLeft') { showPage(idx - 1); restartAutoPlay(); }
+      });
+
+      showPage(0);
+      startAutoPlay();
+    })();
+  </script>
 </body>
 
 </html>
